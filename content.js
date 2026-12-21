@@ -3,6 +3,11 @@
  * Review wording here; layout and logic live in app.js.
  *
  * CONTROL RULES baked into BOTH languages:
+ *  - Cell numbering matches Live Google Doc & Chapter 3 Table 3.2:
+ *      1 = AI-Only  x Low
+ *      2 = AI-First x Low
+ *      3 = AI-Only  x High
+ *      4 = AI-First x High
  *  - No subscription tier / plan name anywhere ("Pro", "Basic", upgrade, price).
  *    Every respondent is simply a SyncFlow subscriber.
  *  - No financial-loss or urgent-deadline cues in either scenario.
@@ -32,8 +37,8 @@
         previewCell: 'Cell ',
         cells: {
           1: 'AI-Only × Low',
-          2: 'AI-Only × High',
-          3: 'AI-First × Low',
+          2: 'AI-First × Low',
+          3: 'AI-Only × High',
           4: 'AI-First × High'
         }
       },
@@ -65,6 +70,39 @@
         title: 'Thank you for your time',
         text: 'You chose not to participate. No data has been collected, and you may close this page.',
         back: 'I changed my mind'
+      },
+
+      screening: {
+        eyebrow: 'Quick eligibility check',
+        title: 'Confirm you match the study group',
+        intro: 'Please answer three quick questions so we can confirm you belong to the target participant group for this study.',
+        questions: [
+          {
+            id: 'nationality',
+            label: 'Are you an Indonesian citizen (WNI)?',
+            help: 'This study focuses on Indonesian consumers.'
+          },
+          {
+            id: 'age',
+            label: 'Are you currently between 18 and 29 years old?',
+            help: 'Adult Generation Z cohort eligible for independent consent.'
+          },
+          {
+            id: 'saas',
+            label: 'Do you actively use or subscribe to cloud productivity, storage, or creative software?',
+            help: 'For example: Canva, Notion, Google One, Microsoft 365, Adobe Creative Cloud, Grammarly, or Zoom.'
+          }
+        ],
+        yes: 'Yes',
+        no: 'No',
+        continueBtn: 'Continue',
+        back: 'Back'
+      },
+
+      ineligible: {
+        title: 'Thank you for your interest',
+        text: 'Based on your answers, you are outside the target participant group for this study (Indonesian Generation Z consumers aged 18–29 who actively use cloud productivity software). No data has been recorded, and you may close this page.',
+        back: 'Review my answers'
       },
 
       instructions: {
@@ -159,6 +197,8 @@
         tapLabel: 'Tap the message below to send',
         composer: 'Typing is disabled in this simulation',
         close: 'Close support',
+        waitForAiNote: 'Tap the message below first so SyncFlow AI can review your issue — you can switch to a human specialist right after its reply.',
+        typingWaitNote: 'SyncFlow AI is reviewing your issue — you can switch to a human specialist as soon as its reply appears.',
         issue: {
           low: 'How do I enable a View-Only sharing link for my project folder, and how many guests does my subscription allow?',
           high: 'My shared team folder shows conflicting file versions across three devices, permission error #409 after updating, and FAQ steps failed.'
@@ -233,8 +273,8 @@
         previewCell: 'Sel ',
         cells: {
           1: 'AI-Only × Rendah',
-          2: 'AI-Only × Tinggi',
-          3: 'AI-First × Rendah',
+          2: 'AI-First × Rendah',
+          3: 'AI-Only × Tinggi',
           4: 'AI-First × Tinggi'
         }
       },
@@ -250,9 +290,9 @@
           { label: 'Perkiraan durasi', value: '± 3–4 menit' }
         ],
         points: [
-          'Penelitian terdiri dari dua bagian: <b>simulasi singkat aplikasi</b>, lalu <b>kuesioner</b> di Google Form.',
+          'Penelitian terdiri dari dua bagian: <b>simulasi singkat aplikasi</b>, lalu <b>kuesioner singkat</b> di Google Form.',
           'Partisipasi bersifat sukarela. Anda dapat berhenti kapan saja tanpa konsekuensi apa pun.',
-          'Penelitian ini anonim. Kami tidak meminta nama, email, atau nomor telepon Anda.',
+          'Penelitian ini anonim. Kami tidak meminta nama, email, NIM, atau nomor telepon Anda.',
           'Data hanya digunakan untuk keperluan akademik dan dilaporkan secara keseluruhan (agregat).',
           'Tidak ada jawaban benar atau salah. Kami tertarik pada pendapat jujur Anda.'
         ],
@@ -266,6 +306,39 @@
         title: 'Terima kasih atas waktu Anda',
         text: 'Anda memilih untuk tidak berpartisipasi. Tidak ada data yang dikumpulkan. Anda dapat menutup halaman ini.',
         back: 'Saya berubah pikiran'
+      },
+
+      screening: {
+        eyebrow: 'Pemeriksaan kriteria singkat',
+        title: 'Pastikan Anda sesuai dengan kriteria responden',
+        intro: 'Mohon jawab tiga pertanyaan singkat berikut untuk memastikan Anda termasuk kelompok partisipan yang dituju dalam penelitian ini.',
+        questions: [
+          {
+            id: 'nationality',
+            label: 'Apakah Anda Warga Negara Indonesia (WNI)?',
+            help: 'Penelitian ini berfokus pada konsumen di Indonesia.'
+          },
+          {
+            id: 'age',
+            label: 'Apakah Anda saat ini berusia antara 18 hingga 29 tahun?',
+            help: 'Kelompok usia dewasa Generasi Z yang dapat memberikan persetujuan mandiri.'
+          },
+          {
+            id: 'saas',
+            label: 'Apakah Anda aktif menggunakan atau berlangganan aplikasi produktivitas, penyimpanan cloud, atau desain?',
+            help: 'Misalnya: Canva, Notion, Google One, Microsoft 365, Adobe Creative Cloud, Grammarly, atau Zoom.'
+          }
+        ],
+        yes: 'Ya',
+        no: 'Tidak',
+        continueBtn: 'Lanjutkan',
+        back: 'Kembali'
+      },
+
+      ineligible: {
+        title: 'Terima kasih atas ketertarikan Anda',
+        text: 'Berdasarkan jawaban Anda, penelitian ini berfokus khusus pada konsumen Generasi Z Indonesia (usia 18–29 tahun) yang aktif menggunakan aplikasi produktivitas berbasis cloud. Tidak ada data yang disimpan, dan Anda dapat menutup halaman ini.',
+        back: 'Periksa kembali jawaban saya'
       },
 
       instructions: {
@@ -360,6 +433,8 @@
         tapLabel: 'Ketuk pertanyaan di bawah untuk mengirim',
         composer: 'Mengetik dinonaktifkan dalam simulasi ini',
         close: 'Tutup bantuan',
+        waitForAiNote: 'Ketuk pertanyaan di bawah terlebih dahulu agar SyncFlow AI meninjau kendala Anda — Anda dapat beralih ke spesialis manusia tepat setelah balasannya muncul.',
+        typingWaitNote: 'SyncFlow AI sedang meninjau kendala Anda — Anda dapat beralih ke spesialis manusia segera setelah balasannya muncul.',
         issue: {
           low: 'Bagaimana cara mengaktifkan tautan hanya-lihat untuk folder proyek saya, dan berapa batas jumlah tamu yang diizinkan di langganan saya?',
           high: 'File di folder tim saya bentrok antarversi di 3 perangkat, muncul error #409 setelah pembaruan, dan langkah FAQ tidak berhasil.'
@@ -411,7 +486,7 @@
         alertTitle: 'Penelitian belum selesai.',
         alertText: 'Masih ada satu langkah terakhir: kuesioner singkat di Google Form (± 2–3 menit).',
         bullets: [
-          'Jawablah berdasarkan <b>situasi dan layanan bantuan SyncFlow</b> yang baru saja Anda lihat.',
+          'Jawablah berdasarkan <b>sistem bantuan pelanggan SyncFlow</b> dan <b>situasi</b> yang baru saja Anda lihat.',
           'Kuesioner akan terbuka di halaman ini. Pastikan Anda menekan tombol <b>Kirim</b> di akhir kuesioner.',
           'Jawaban Anda baru tercatat setelah kuesioner dikirim.'
         ],

@@ -91,7 +91,7 @@ svg { display: block; flex: none; }
 
 .progress { margin-bottom: 26px; }
 .progress-meta { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 9px; }
-.progress-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.progress-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .progress-bar span { height: 4px; border-radius: 99px; background: #ECECF1; transition: background .3s; }
 .progress-bar span.on { background: var(--accent); }
 
@@ -115,6 +115,24 @@ svg { display: block; flex: none; }
 .consent-box input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); flex: none; cursor: pointer; }
 
 .actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+/* Eligibility screening cards */
+.screen-list { display: grid; gap: 12px; margin: 0 0 24px; }
+.screen-q { padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); transition: border-color .15s; }
+.screen-q.answered { border-color: var(--border-strong); background: #fff; }
+.screen-q .q-label { font-size: 14.5px; font-weight: 600; color: var(--text); margin: 0 0 3px; line-height: 1.4; }
+.screen-q .q-help { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+.yn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.yn-opt {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 7px;
+  height: 40px; border-radius: 10px; border: 1px solid var(--border); background: #fff;
+  font-size: 13.5px; font-weight: 600; color: var(--text-2); cursor: pointer;
+  transition: border-color .15s, background .15s, color .15s;
+}
+.yn-opt:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.yn-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.yn-opt.sel { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-deep); }
+.yn-opt.sel-no { background: var(--surface-3); border-color: var(--text-2); color: var(--text); }
 
 .info-card { display: flex; gap: 14px; padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); margin-bottom: 12px; }
 .info-card .ico { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; flex: none; background: #fff; border: 1px solid var(--border); color: var(--accent); }
@@ -307,6 +325,15 @@ body.chat-open .chat { transform: none; opacity: 1; pointer-events: auto; visibi
 .escalate-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 9px; border: none; background: var(--accent); color: #fff; font-size: 12.5px; font-weight: 600; box-shadow: 0 1px 2px rgba(49, 46, 129, .25); transition: background .15s; }
 .escalate-btn:hover { background: var(--accent-hover); }
 .escalate-btn svg { width: 14px; height: 14px; }
+
+.gate-note {
+  margin: 10px 12px 0; padding: 10px 12px; border-radius: 12px;
+  background: var(--amber-soft); border: 1px solid var(--amber-line); color: #6B3F05;
+  font-size: 12.5px; line-height: 1.45; display: flex; gap: 9px; align-items: flex-start;
+  animation: msgIn .22s cubic-bezier(.2, .8, .2, 1) both;
+}
+.gate-note svg { color: var(--amber); margin-top: 1px; flex: none; }
+.gate-note[hidden] { display: none; }
 
 .chat-body { flex: 1; overflow-y: auto; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; scroll-behavior: smooth; }
 .day-sep { align-self: center; font-size: 11.5px; color: var(--faint); font-weight: 500; margin: 0 0 2px; }
