@@ -370,6 +370,8 @@ body.has-preview .situation { top: 122px; }
 .preview-bar a { color: #A1A1AA; text-decoration: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; }
 .preview-bar a:hover { background: #2A2A31; color: #fff; }
 .preview-bar a.on { background: var(--accent); color: #fff; }
+.preview-bar .pv-sep { width: 1px; height: 14px; background: rgba(255, 255, 255, .16); }
+.preview-bar a.pv-lang { width: auto; padding: 0 7px; border-radius: 99px; font-size: 11px; letter-spacing: .02em; }
 
 /* ---------- Animations ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }

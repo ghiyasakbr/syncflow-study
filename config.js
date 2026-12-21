@@ -3,18 +3,26 @@
  * -----------------------------------------
  * Edit ONLY this file before piloting / launching.
  *
+ * Language: 'en' (English — matches latest Chapter 3 methodology) or 'id' (Bahasa Indonesia).
+ *           Researchers can also override via ?cell=1&lang=en or ?cell=1&lang=id.
+ *
  * Cell map (2 x 2 between-subjects):
  *   1 = AI-Only  x Low complexity
  *   2 = AI-Only  x High complexity
  *   3 = AI-First x Low complexity   (human specialist available)
  *   4 = AI-First x High complexity  (human specialist available)
+ *   NOTE: Check Recommendation #1 in our chat — your live Google Doc Table 3.2
+ *         lists Cell 2 = AI-First x Low and Cell 3 = AI-Only x High. Confirm
+ *         which numbering you want before pasting your 4 Google Form URLs!
  */
 window.SYNCFLOW_CONFIG = {
+  lang: 'en',
+
   researcher: {
-    name: '[Nama Peneliti]',
-    supervisor: 'Prof. Pajaree [nama lengkap]',
-    program: 'Strategic Management & Leadership, Ritsumeikan Asia Pacific University (APU), Jepang',
-    email: '[email peneliti]'
+    name: '[Researcher Name]',
+    supervisor: 'Prof. Pajaree [Full Name]',
+    program: 'Strategic Management & Leadership, Ritsumeikan Asia Pacific University (APU), Japan',
+    email: '[researcher@apu.ac.jp]'
   },
 
   /*
@@ -24,7 +32,7 @@ window.SYNCFLOW_CONFIG = {
    * Optional pre-fill: if a form has short-answer fields for these values,
    * paste their entry keys (e.g. 'entry.123456789'). Leave '' to skip.
    *   responseId      -> random participation code (SF-XXXXXX)
-   *   escalation      -> 'Ya' / 'Tidak' (did they leave via the human-specialist button?)
+   *   escalation      -> 'Yes' / 'No' (or 'Ya' / 'Tidak' in ID mode)
    *   escalationStage -> when they tapped it: before_send / typing / replied / ended
    */
   forms: {
@@ -34,7 +42,7 @@ window.SYNCFLOW_CONFIG = {
     4: { url: 'PASTE_GOOGLE_FORM_URL_CELL_4', prefill: { responseId: '', escalation: '', escalationStage: '' } }
   },
 
-  // Show a "Kembali ke obrolan" option in the human-specialist pop-up
+  // Show a "Back to chat" option in the human-specialist pop-up
   // (protects against accidental taps). Set false to make the tap final.
   allowReturnFromEscalation: true,
 

@@ -9,19 +9,25 @@
   'use strict';
 
   var CFG = window.SYNCFLOW_CONFIG || {};
-  var C = window.SYNCFLOW_CONTENT;
+  var ALL_CONTENT = window.SYNCFLOW_CONTENT || {};
+  var params = new URLSearchParams(window.location.search);
+  var requestedLang = params.get('lang');
+  var lang = (requestedLang && ALL_CONTENT[requestedLang]) ? requestedLang : (ALL_CONTENT[CFG.lang] ? CFG.lang : 'en');
+  var C = ALL_CONTENT[lang] || ALL_CONTENT.en || ALL_CONTENT.id;
+  document.documentElement.lang = lang;
+  if (C.pageTitle) document.title = C.pageTitle;
+
   var T = CFG.timing || { typingPlanMs: 1600, typingClosingMs: 1200, endCardDelayMs: 900 };
   var app = document.getElementById('app');
 
   var CELLS = {
-    1: { support: 'aiOnly', complexity: 'low', label: 'AI-Only × Rendah' },
-    2: { support: 'aiOnly', complexity: 'high', label: 'AI-Only × Tinggi' },
-    3: { support: 'aiFirst', complexity: 'low', label: 'AI-First × Rendah' },
-    4: { support: 'aiFirst', complexity: 'high', label: 'AI-First × Tinggi' }
+    1: { support: 'aiOnly', complexity: 'low', label: C.common.cells[1] },
+    2: { support: 'aiOnly', complexity: 'high', label: C.common.cells[2] },
+    3: { support: 'aiFirst', complexity: 'low', label: C.common.cells[3] },
+    4: { support: 'aiFirst', complexity: 'high', label: C.common.cells[4] }
   };
 
   /* ---------- Assignment ---------- */
-  var params = new URLSearchParams(window.location.search);
   var previewCell = parseInt(params.get('cell'), 10);
   var isPreview = Object.prototype.hasOwnProperty.call(CELLS, previewCell);
   var KEY = CFG.storageKey || 'syncflow_study_v1';
@@ -189,7 +195,7 @@
   }
 
   var KIND_ICON = { doc: 'file', design: 'pen', sheet: 'grid', image: 'image' };
-  var PEOPLE = { Anda: ['AN', 'a1'], Rani: ['RA', 'a2'], Dimas: ['DI', 'a3'] };
+  var PEOPLE = { Anda: ['AN', 'a1'], You: ['ME', 'a1'], Rani: ['RA', 'a2'], Dimas: ['DI', 'a3'] };
 
   function mockup() {
     var m = C.mockup, high = state.complexity === 'high';
@@ -236,13 +242,17 @@
       '</div>';
     }).join('');
 
+    var avHtml = (m.avatars || [['ME', 'a1'], ['RA', 'a2'], ['DI', 'a3'], ['MA', 'a4']]).map(function (a) {
+      return '<span class="av ' + a[1] + '">' + a[0] + '</span>';
+    }).join('');
+
     return '' +
-      '<section class="window" aria-label="Tampilan aplikasi SyncFlow">' +
+      '<section class="window" aria-label="' + (m.ariaLabel || 'SyncFlow') + '">' +
         '<div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="win-url">' + icon('lock') + m.url + '</div><div class="win-spacer"></div></div>' +
         '<div class="sf">' +
           '<nav class="sf-side">' +
             '<div class="sf-brand"><span class="logo">' + icon('sync') + '</span>' + C.common.brand + '</div>' +
-            '<div class="workspace"><span class="ws-badge">TK</span>' + m.workspace + icon('chevDown', 'chev') + '</div>' +
+            '<div class="workspace"><span class="ws-badge">' + (m.wsBadge || 'CT') + '</span>' + m.workspace + icon('chevDown', 'chev') + '</div>' +
             nav +
             '<div class="side-foot"><button class="nav-item" type="button" data-open-help>' + icon('chat') + m.help + '</button></div>' +
           '</nav>' +
@@ -251,7 +261,7 @@
               '<div class="m-brand"><span class="logo">' + icon('sync') + '</span>' + C.common.brand + '</div>' +
               '<div class="crumbs">' + m.crumbsParent + icon('chevRight') + '<b>' + m.folder + '</b></div>' +
               '<div class="search">' + icon('search') + m.search + '</div>' +
-              '<div class="avatars"><span class="av a1">AN</span><span class="av a2">RA</span><span class="av a3">DI</span><span class="av a4">MA</span></div>' +
+              '<div class="avatars">' + avHtml + '</div>' +
               '<span class="btn-sm">' + icon('link') + m.share + '</span>' +
             '</div>' +
             '<div class="sf-content">' +
@@ -318,7 +328,7 @@
     var c = C.chat;
     $('chatRoot').innerHTML =
       '<div class="chat-backdrop" id="chatBackdrop"></div>' +
-      '<section class="chat" id="chat" role="dialog" aria-modal="true" aria-label="Bantuan SyncFlow">' +
+      '<section class="chat" id="chat" role="dialog" aria-modal="true" aria-label="' + (c.ariaLabel || 'SyncFlow Support') + '">' +
         '<header class="chat-head">' +
           '<div class="bot-av">' + icon('bot') + '</div>' +
           '<div class="chat-title"><strong>' + c.name + '</strong><span><i class="dot-online"></i>' + c.sub + '</span></div>' +
@@ -441,7 +451,7 @@
     var p = f.prefill || {}, any = false;
     function set(key, val) { if (key) { u.searchParams.set(key, val); any = true; } }
     set(p.responseId, state.responseId);
-    set(p.escalation, state.exitPath === 'escalated' ? 'Ya' : 'Tidak');
+    set(p.escalation, state.exitPath === 'escalated' ? C.common.yes : C.common.no);
     set(p.escalationStage, state.escalationStage || 'none');
     if (any) u.searchParams.set('usp', 'pp_url');
     return u.toString();
@@ -476,12 +486,16 @@
     if (!isPreview) return;
     document.body.classList.add('has-preview');
     var screen = params.get('screen') || 'consent';
+    var langQ = '&lang=' + encodeURIComponent(lang);
     var bar = document.createElement('div');
     bar.className = 'preview-bar';
     var cells = [1, 2, 3, 4].map(function (n) {
-      return '<a class="' + (n === cell ? 'on' : '') + '" href="?cell=' + n + '&screen=' + screen + '" title="' + CELLS[n].label + '">' + n + '</a>';
+      return '<a class="' + (n === cell ? 'on' : '') + '" href="?cell=' + n + '&screen=' + screen + langQ + '" title="' + CELLS[n].label + '">' + n + '</a>';
     }).join('');
-    bar.innerHTML = '<strong>Pratinjau</strong><span class="pv-label">Sel ' + cell + ' · ' + CELLS[cell].label + '</span><span class="pv-cells">' + cells + '</span>';
+    var langs = ['en', 'id'].map(function (code) {
+      return '<a class="pv-lang' + (code === lang ? ' on' : '') + '" href="?cell=' + cell + '&screen=' + screen + '&lang=' + code + '">' + code.toUpperCase() + '</a>';
+    }).join('');
+    bar.innerHTML = '<strong>' + C.common.previewTitle + '</strong><span class="pv-label">' + C.common.previewCell + cell + ' · ' + CELLS[cell].label + '</span><span class="pv-cells">' + cells + '</span><span class="pv-sep"></span><span class="pv-cells">' + langs + '</span>';
     document.body.appendChild(bar);
   }
 
